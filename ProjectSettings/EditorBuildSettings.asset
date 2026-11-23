@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Phase Selecter.unity
+    guid: b0b443e895dc04046a2b6f7ef92a0507
+  - enabled: 1
     path: Assets/Scenes/Start.unity
     guid: 9d9c43bd1dd814718a2043e8bc36d3fa
   - enabled: 1
