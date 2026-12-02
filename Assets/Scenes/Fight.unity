@@ -271,6 +271,57 @@ Transform:
   - {fileID: 390676941}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &48543430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 48543432}
+  - component: {fileID: 48543431}
+  m_Layer: 0
+  m_Name: SceneVisiterController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &48543431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48543430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba61fb8b7a9de42918b8e1bd8902df40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  winScenes:
+  - winSceneName: WinEasy
+    fightID: FightEasy
+  - winSceneName: Win
+    fightID: Fight
+  - winSceneName: WinHard
+    fightID: FightHard
+--- !u!4 &48543432
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 48543430}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24.62197, y: 101.67752, z: -0.5265666}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &53936657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4610943349109022494, guid: 63a46c0a91e3d42589826e9725e75397, type: 3}
@@ -1366,14 +1417,13 @@ Transform:
   m_GameObject: {fileID: 161531265}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -197.37, y: -112.82, z: 0}
-  m_LocalScale: {x: 0.5521248, y: 0.61714786, z: 1}
+  m_LocalPosition: {x: 189.71234, y: 105.12228, z: 0}
+  m_LocalScale: {x: 0.5169268, y: 0.5778047, z: 0.93625}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1989705344}
   - {fileID: 7882614}
-  - {fileID: 388728036}
-  m_Father: {fileID: 580619983}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &161531267
 Rigidbody2D:
@@ -3628,6 +3678,7 @@ MonoBehaviour:
   startSongAtSeconds: 30.65
   playOnSceneStart: 1
   loopMusic: 0
+  useSampleBasedSeeking: 1
 --- !u!4 &271103786
 Transform:
   m_ObjectHideFlags: 0
@@ -4833,14 +4884,14 @@ RectTransform:
   m_GameObject: {fileID: 388728035}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.8111848, y: 1.6203573, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 161531266}
+  m_Father: {fileID: 580619983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1020, y: 453}
+  m_AnchoredPosition: {x: 421, y: 180}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &388728037
@@ -7201,7 +7252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -7229,7 +7280,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -7248,8 +7299,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 77439028}
-  - {fileID: 161531266}
   - {fileID: 1497757183}
+  - {fileID: 388728036}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -17371,7 +17422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e483e26410304bbb9e7df96136c157a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 388728035}
+  player: {fileID: 1449248970}
   spawnPoint: {fileID: 1449248972}
   setPositionOnStart: 1
 --- !u!4 &1449248972
@@ -17383,7 +17434,7 @@ Transform:
   m_GameObject: {fileID: 1449248970}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 779, y: 368, z: 3.3724608}
+  m_LocalPosition: {x: 689, y: 360, z: 3.3724608}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27707,6 +27758,7 @@ SceneRoots:
   - {fileID: 1449248972}
   - {fileID: 1296916133}
   - {fileID: 554981115}
+  - {fileID: 161531266}
   - {fileID: 580619983}
   - {fileID: 196928843}
   - {fileID: 819592655}
@@ -27735,3 +27787,4 @@ SceneRoots:
   - {fileID: 193834582}
   - {fileID: 235480869}
   - {fileID: 1561866218}
+  - {fileID: 48543432}

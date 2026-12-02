@@ -10,10 +10,7 @@ public class SceneVisitTracker : MonoBehaviour
     [Serializable]
     public class WinSceneEntry
     {
-        [Header("Win Scene Name")]
         public string winSceneName;
-
-        [Header("Fight ID Completed")]
         public string fightID;
     }
 
@@ -24,6 +21,7 @@ public class SceneVisitTracker : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
+            // Copy win scene settings if the existing tracker has none.
             Destroy(gameObject);
             return;
         }
@@ -33,7 +31,8 @@ public class SceneVisitTracker : MonoBehaviour
 
         SceneManager.sceneLoaded += OnSceneLoaded;
 
-        CheckScene(SceneManager.GetActiveScene().name);
+        // IMPORTANT: Record the scene we started in immediately.
+        RecordScene(SceneManager.GetActiveScene().name);
     }
 
     private void OnDestroy()
@@ -47,28 +46,34 @@ public class SceneVisitTracker : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        CheckScene(scene.name);
+        RecordScene(scene.name);
     }
 
-    void CheckScene(string sceneName)
+    void RecordScene(string sceneName)
     {
-        // Save that this scene was visited.
+        // Save every scene visit.
         PlayerPrefs.SetInt("VisitedScene_" + sceneName, 1);
-        PlayerPrefs.Save();
 
-        Debug.Log("[Progress] Scene visited: " + sceneName);
+        Debug.Log("[Tracker] SAVED SCENE VISIT: " + sceneName);
 
-        // Check if this scene is a win scene.
-        foreach (WinSceneEntry entry in winScenes)
+        // See if this is a win scene.
+        if (winScenes != null)
         {
-            if (entry == null)
-                continue;
-
-            if (entry.winSceneName == sceneName)
+            foreach (WinSceneEntry entry in winScenes)
             {
-                MarkFightCompleted(entry.fightID);
+                if (entry == null)
+                    continue;
+
+                if (entry.winSceneName == sceneName)
+                {
+                    PlayerPrefs.SetInt("CompletedFight_" + entry.fightID, 1);
+
+                    Debug.Log("[Tracker] FIGHT COMPLETED: " + entry.fightID);
+                }
             }
         }
+
+        PlayerPrefs.Save();
     }
 
     public static bool HasVisitedScene(string sceneName)
@@ -76,20 +81,17 @@ public class SceneVisitTracker : MonoBehaviour
         return PlayerPrefs.GetInt("VisitedScene_" + sceneName, 0) == 1;
     }
 
-    public static void MarkFightCompleted(string fightID)
-    {
-        if (string.IsNullOrWhiteSpace(fightID))
-            return;
-
-        PlayerPrefs.SetInt("CompletedFight_" + fightID, 1);
-        PlayerPrefs.Save();
-
-        Debug.Log("[Progress] FIGHT COMPLETED: " + fightID);
-    }
-
     public static bool HasCompletedFight(string fightID)
     {
         return PlayerPrefs.GetInt("CompletedFight_" + fightID, 0) == 1;
+    }
+
+    public static void MarkFightCompleted(string fightID)
+    {
+        PlayerPrefs.SetInt("CompletedFight_" + fightID, 1);
+        PlayerPrefs.Save();
+
+        Debug.Log("[Tracker] FIGHT COMPLETED: " + fightID);
     }
 
     public static void ResetAllProgress()
@@ -97,6 +99,6 @@ public class SceneVisitTracker : MonoBehaviour
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
 
-        Debug.Log("[Progress] All progress reset.");
+        Debug.Log("[Tracker] ALL PROGRESS CLEARED.");
     }
 }

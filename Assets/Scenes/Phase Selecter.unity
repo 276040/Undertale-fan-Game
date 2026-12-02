@@ -172,7 +172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2d3f9600fdb4b6bafe7adda5ef7ba3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Start 2
+  sceneName: Phase 2
 --- !u!114 &349926310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,7 +288,7 @@ MonoBehaviour:
   button: {fileID: 349926310}
   buttonText: {fileID: 1505412989}
   lockedText: LOCKED
-  unlockedText: Phase 2
+  unlockedText: NOT FINISHED
   disableButtonWhenLocked: 1
 --- !u!1 &354220151
 GameObject:
@@ -914,7 +914,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1004422822
 MonoBehaviour:
   m_ObjectHideFlags: 0

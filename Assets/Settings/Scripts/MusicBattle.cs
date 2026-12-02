@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using System.Collections;
 
 public class MusicStartAtTime : MonoBehaviour
 {
@@ -7,11 +7,14 @@ public class MusicStartAtTime : MonoBehaviour
     public AudioSource musicSource;
 
     [Header("Song Position")]
+    [Tooltip("Where in the song to start playing (seconds).")]
     public float startSongAtSeconds = 30f;
 
     [Header("Playback")]
     public bool playOnSceneStart = true;
     public bool loopMusic = false;
+
+    private Coroutine playRoutine;
 
     void Start()
     {
@@ -20,9 +23,7 @@ public class MusicStartAtTime : MonoBehaviour
 
         if (musicSource == null)
         {
-            Debug.LogError(
-                "MusicStartAtTime needs an AudioSource!"
-            );
+            Debug.LogError("MusicStartAtTime: No AudioSource found!");
             return;
         }
 
@@ -37,24 +38,53 @@ public class MusicStartAtTime : MonoBehaviour
 
     public void PlaySong()
     {
-        if (musicSource == null ||
-            musicSource.clip == null)
+        if (musicSource == null)
         {
-            Debug.LogError(
-                "Assign an AudioClip to the AudioSource!"
-            );
+            Debug.LogError("No AudioSource assigned!");
             return;
         }
 
+        if (musicSource.clip == null)
+        {
+            Debug.LogError("No AudioClip assigned to the AudioSource!");
+            return;
+        }
+
+        if (playRoutine != null)
+            StopCoroutine(playRoutine);
+
+        playRoutine = StartCoroutine(StartMusicRoutine());
+    }
+
+    IEnumerator StartMusicRoutine()
+    {
         musicSource.Stop();
 
-        // Start at the chosen position in the song.
-        musicSource.time = Mathf.Clamp(
+        // Make sure the clip is loaded.
+        while (musicSource.clip.loadState == AudioDataLoadState.Loading)
+        {
+            yield return null;
+        }
+
+        if (musicSource.clip.loadState == AudioDataLoadState.Failed)
+        {
+            Debug.LogError("Music failed to load!");
+            yield break;
+        }
+
+        // Clamp starting position so it cannot exceed the song.
+        float startPosition = Mathf.Clamp(
             startSongAtSeconds,
             0f,
             musicSource.clip.length
         );
 
+        // Wait for Unity's audio system to be ready.
+        yield return null;
+
+        musicSource.time = startPosition;
         musicSource.Play();
+
+        Debug.Log("Music started at " + startPosition + " seconds.");
     }
 }

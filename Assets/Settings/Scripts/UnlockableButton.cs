@@ -9,7 +9,7 @@ public class UnlockableButton : MonoBehaviour
     [Header("Scenes That Unlock This Button")]
     public List<string> scenesThatUnlockButton = new List<string>();
 
-    [Header("Fights That Unlock This Button")]
+    [Header("Win Scenes / Fights That Unlock This Button")]
     public List<string> fightsThatUnlockButton = new List<string>();
 
     [Header("Unlock Settings")]
@@ -28,61 +28,58 @@ public class UnlockableButton : MonoBehaviour
 
     private bool isUnlocked;
 
-    void Start()
+    private void Awake()
     {
         if (button == null)
             button = GetComponent<Button>();
 
         if (buttonText == null)
             buttonText = GetComponentInChildren<TMP_Text>();
-
-        CheckUnlockStatus();
     }
 
-    void CheckUnlockStatus()
+    private void Start()
     {
-        // First check if the button was already unlocked.
-        isUnlocked = PlayerPrefs.GetInt(unlockID, 0) == 1;
+        RefreshUnlockStatus();
+    }
 
-        if (!isUnlocked)
+    public void RefreshUnlockStatus()
+    {
+        // Check if already permanently unlocked.
+        if (PlayerPrefs.GetInt(unlockID, 0) == 1)
         {
-            // Check every scene condition.
-            foreach (string sceneName in scenesThatUnlockButton)
+            isUnlocked = true;
+            UpdateButton();
+            return;
+        }
+
+        // Check every scene visited.
+        foreach (string sceneName in scenesThatUnlockButton)
+        {
+            if (string.IsNullOrWhiteSpace(sceneName))
+                continue;
+
+            if (PlayerPrefs.GetInt("VisitedScene_" + sceneName, 0) == 1)
             {
-                if (string.IsNullOrWhiteSpace(sceneName))
-                    continue;
-
-                if (SceneVisitTracker.HasVisitedScene(sceneName))
-                {
-                    Unlock();
-                    return;
-                }
-            }
-
-            // Check every fight condition.
-            foreach (string fightID in fightsThatUnlockButton)
-            {
-                if (string.IsNullOrWhiteSpace(fightID))
-                    continue;
-
-                if (SceneVisitTracker.HasCompletedFight(fightID))
-                {
-                    Unlock();
-                    return;
-                }
+                Unlock();
+                return;
             }
         }
 
+        // Check every fight completed by reaching its win scene.
+        foreach (string fightID in fightsThatUnlockButton)
+        {
+            if (string.IsNullOrWhiteSpace(fightID))
+                continue;
+
+            if (PlayerPrefs.GetInt("CompletedFight_" + fightID, 0) == 1)
+            {
+                Unlock();
+                return;
+            }
+        }
+
+        isUnlocked = false;
         UpdateButton();
-    }
-
-    void UpdateButton()
-    {
-        if (button != null)
-            button.interactable = isUnlocked || !disableButtonWhenLocked;
-
-        if (buttonText != null)
-            buttonText.text = isUnlocked ? unlockedText : lockedText;
     }
 
     public void Unlock()
@@ -95,6 +92,15 @@ public class UnlockableButton : MonoBehaviour
         UpdateButton();
 
         Debug.Log("[UnlockableButton] UNLOCKED: " + unlockID);
+    }
+
+    private void UpdateButton()
+    {
+        if (button != null)
+            button.interactable = isUnlocked || !disableButtonWhenLocked;
+
+        if (buttonText != null)
+            buttonText.text = isUnlocked ? unlockedText : lockedText;
     }
 
     public bool IsUnlocked()
