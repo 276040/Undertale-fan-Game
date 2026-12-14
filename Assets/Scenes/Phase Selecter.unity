@@ -288,7 +288,7 @@ MonoBehaviour:
   button: {fileID: 349926310}
   buttonText: {fileID: 1505412989}
   lockedText: LOCKED
-  unlockedText: NOT FINISHED
+  unlockedText: UNLOCKED
   disableButtonWhenLocked: 1
 --- !u!1 &354220151
 GameObject:
